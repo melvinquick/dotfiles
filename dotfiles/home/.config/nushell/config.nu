@@ -82,6 +82,25 @@ def download_arch_iso [] {
     print $"Arch Linux ISO has been downloaded successfully to ($path)"
 }
 
+def handy_encoder [
+    --input (-i): string = "" # Give the path to the file you want to encode
+    --output (-o): string = "" # Give the path to the output directory you want to place the file in
+    ] {
+        let $in_path: string = $input
+
+        if ($input == "") {
+            print "You need to provide an input file path! e.g., handy_encoder --input /path/to/input/file"
+            return
+        }
+
+        let $filename: string = ($in_path | path basename)
+        let $filename_no_ext: string = ($filename | str replace --regex '\.[^.]+$' '')
+        let $out_path: string = if ($output == "") {$env.PWD | path join $"($filename_no_ext).mkv" | path expand} else {$output | path join $"($filename_no_ext).mkv" | path expand}
+        let $preset_file: string = $"($nu.default-config-dir)/HandyMKV.json"
+
+        HandBrakeCLI --preset-import-file $preset_file --input $in_path --output $out_path
+}
+
 def list_database_errors [] {
     print "-------------------"
     print "| DATABASE ERRORS |"

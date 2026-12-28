@@ -45,7 +45,8 @@ def clear_package_cache [] {
 }
 
 def delete_unused_dependencies [] {
-    sudo pacman -Rns ...(pacman -Qdtq | lines)
+    let orphans = pacman -Qdtq | lines
+    if ($orphans | is-not-empty) { sudo pacman -Rns ...$orphans }
 }
 
 def docker_upgrade [] {

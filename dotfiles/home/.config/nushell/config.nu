@@ -248,7 +248,7 @@ def upgrade_apps_aur [] {
     print "---------------"
     print "| YAY UPDATES |"
     print "---------------"
-    yay -Syu --noconfirm
+    yay -Syua --noconfirm
     yay -Sc --noconfirm
     print "\n"
 }

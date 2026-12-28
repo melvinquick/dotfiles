@@ -315,7 +315,6 @@ alias cpc = clear_package_cache
 alias dockup = docker_upgrade
 alias rpc = reboot_pending_check
 alias upgrade = upgrade_system
-alias fzb = fuzzy_bat
 alias sip = search_installed_programs
 alias srp = search_repo_programs
 alias pc = package_count

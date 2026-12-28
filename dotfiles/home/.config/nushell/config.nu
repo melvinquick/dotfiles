@@ -213,7 +213,7 @@ def search_repo_programs [
     if $keyword == "" {
         print "You need to provide a keyword to search for! e.g., search_repo_programs --keyword nushell"
     } else {
-        let pacman_matches: string = (try {yay -Ss $keyword | grep -e core/ -e extra/ -e multilib/ -e testing/ -e staging/ -e local/ -e aur/} catch {""})
+        let pacman_matches: string = (try {yay -Ss $keyword | grep -e core/ -e extra/ -e multilib/ -e testing/ -e staging/ -e aur/} catch {""})
         let flatpak_matches: string = (try {flatpak search $keyword | awk -F'\t' '{print $NF "/" $1, $4}'} catch {""})
         let am_matches: string = (try {am -q $keyword | lines | where $it =~ '^\s*◆' | each { |line| $"am/(($line | str replace --regex '^\s*◆\s*' '' | split row ' : ' | first | str trim))" } | to text} catch {""})
         

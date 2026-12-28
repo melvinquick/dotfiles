@@ -42,6 +42,7 @@ def burn_arch_iso [] {
 
 def clear_package_cache [] {
     sudo find /var/cache/pacman/pkg -maxdepth 1 -name 'download-*' -exec rm -rf '{}' +
+    rm -rf ~/.cache/yay/*/src ~/.cache/yay/*/*.pkg.tar*
 }
 
 def delete_unused_dependencies [] {

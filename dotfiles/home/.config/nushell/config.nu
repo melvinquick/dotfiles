@@ -220,7 +220,7 @@ def search_repo_programs [
         let keyword_matches: string = ([$pacman_matches, $flatpak_matches, $am_matches] | str join "\n" | str trim)
 
         if ($keyword_matches | is-empty) {
-            print $"No programs found in the Standard Repositories, AUR, or Flathub containing the keyword '($keyword)'"
+            print $"No programs found in the Standard Repositories, AUR, Flathub, or AM containing the keyword '($keyword)'"
         } else {
             print $keyword_matches
         }

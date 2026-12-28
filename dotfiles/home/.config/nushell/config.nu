@@ -9,7 +9,7 @@
 # * -----
 # * This config is best viewed with the Better Comments extension by Aaron Bond in VS Code
 # * This config relies on certain tools being installed on the system
-# * Tool List: AM, Awk, Bandit, Bat, Caligula, Curl, Docker, Flatpak, Grep, HandBrakeCLI, Head, Hostnamectl, Pacman, Python, Reflector, Sed, Starship, Uname, UV, UV Bump, Yay
+# * Tool List: AM, Awk, Bandit, Bat, Caligula, Curl, Docker, Find, Flatpak, Grep, HandBrakeCLI, Head, Hostnamectl, Pacman, Python, Reflector, Sed, Starship, Sudo, Uname, UV, UV Bump, Yay
 
 #?#####################
 #?# DEFAULT EDITORS ###

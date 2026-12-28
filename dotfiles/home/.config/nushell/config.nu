@@ -192,7 +192,7 @@ def search_installed_programs [
     if $keyword == "" {
         print "You need to provide a keyword to search for! e.g., search_installed_programs --keyword nushell"
     } else {
-        let pacman_matches: string = (try {yay -Qs $keyword | grep -e core/ -e extra/ -e multilib/ -e testing/ -e staging/ -e local/ -e aur/} catch {""})
+        let pacman_matches: string = (try {yay -Qs $keyword} catch {""})
         let flatpak_matches: string = (try {flatpak list | grep -i $keyword | awk '{print "flathub/" $1}'} catch {""})
         let am_matches: string = (try {am -f $keyword | lines | where $it =~ '^\s*◆' | where $it =~ $keyword | each { |line| $"am/(($line | str replace --regex '^\s*◆\s*' '' | split row ' : ' | first | str trim))" } | to text | awk '{print $1}'} catch {""})
 

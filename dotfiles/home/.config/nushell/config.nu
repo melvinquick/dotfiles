@@ -137,11 +137,13 @@ def package_count [] {
     print "------------------"
     print "| PACKAGE COUNTS |"
     print "------------------"
-    let system_packages: int = pacman -Q | wc -l | str trim | into int
+    let system_packages: int = pacman -Qn | wc -l | str trim | into int
+    let system_packages_aur: int = pacman -Qm | wc -l | str trim | into int
     let flatpaks: int = flatpak list | wc -l | str trim | into int
     let appimages: int = am -f | grep -oP 'INSTALLED \K\d+' | str trim | into int
-    let total_packages: int = [$system_packages, $flatpaks, $appimages] | math sum
+    let total_packages: int = [$system_packages, $system_packages_aur, $flatpaks, $appimages] | math sum
     print $"System Packages: ($system_packages)"
+    print $"AUR Packages: ($system_packages_aur)"
     print $"Flatpaks: ($flatpaks)"
     print $"AppImages: ($appimages)"
     print $"Total Packages: ($total_packages)"
